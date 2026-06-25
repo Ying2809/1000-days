@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1000 Ngày Bên Nhau</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <span class="hero-badge">💗 Kỷ niệm của hai đứa</span>
+      <h1>1000 Ngày Bên Nhau</h1>
+      <p>Tổng hợp những khoảnh khắc đẹp, ảnh yêu thương và slideshow để luôn nhớ nhau.</p>
+      <div class="hero-decor">
+        <button id="headerLoginBtn" class="hero-heart-btn" aria-label="Đăng nhập admin">♡</button>
+        <button id="headerShareBtn" class="hero-icon-btn" aria-label="Chia sẻ trang">↗</button>
+        <button id="headerMusicBtn" class="hero-icon-btn" aria-label="Phát nhạc nền">♪</button>
+      </div>
+      <p id="shareStatus" class="status-text"></p>
+      <audio id="backgroundMusic" class="hidden-audio" preload="auto" loop></audio>
+    </header>
+
+    <main>
+      <section class="section admin-section hidden" id="adminSection">
+        <h2>Chế độ Admin</h2>
+        <div class="controls">
+          <input id="adminPassword" type="password" placeholder="Mật khẩu admin" />
+          <button id="adminBtn" class="button">Đăng nhập</button>
+          <button id="logoutBtn" class="button secondary hidden">Đăng xuất</button>
+        </div>
+        <p id="adminStatus" class="status-text"></p>
+      </section>
+
+      <section class="section upload admin-only">
+        <div class="controls">
+          <label class="button" for="imageInput">+ Thêm ảnh</label>
+          <input id="imageInput" type="file" accept="image/*" multiple hidden />
+          <label class="button secondary" for="musicFileInput">🎵 Thêm nhạc vào thư viện</label>
+          <input id="musicFileInput" type="file" accept="audio/*,video/*" hidden />
+          <button id="musicHandleBtn" class="button secondary hidden" type="button">🎵 Chọn nhạc lớn</button>
+          <button id="clearStorage" class="button secondary">Xóa toàn bộ ảnh</button>
+        </div>
+        <p class="hint admin-only">Dùng “Chọn nhạc lớn” nếu file quá nặng, hoặc khi lưu trực tiếp bị lỗi.</p>
+        </div>
+      </section>
+
+      <section class="section slideshow-actions admin-only">
+        <div class="controls">
+          <button id="startSlideshow" class="button secondary">Bắt đầu trình chiếu</button>
+        </div>
+      </section>
+
+      <section class="section music-section admin-only">
+        <h2>Thư viện nhạc</h2>
+        <div id="musicLibrary" class="music-library">Chưa có nhạc. (Admin có thể thêm)</div>
+      </section>
+
+      <section class="section gallery-section admin-only">
+        <h2>Thư viện ảnh</h2>
+        <div id="gallery" class="gallery"></div>
+      </section>
+
+      <section class="section slideshow-section">
+        <div class="slideshow-shell">
+          <div class="slide-display">
+            <div class="slide-bg" id="slideBg"></div>
+            <button id="prevBtn" class="nav-btn prev-btn" aria-label="Ảnh trước">‹</button>
+            <img id="slideImage" alt="Ảnh kỷ niệm" />
+            <button id="nextBtn" class="nav-btn next-btn" aria-label="Ảnh sau">›</button>
+            <button id="fullscreenBtn" class="fullscreen-btn" aria-label="Toàn màn hình">⤢</button>
+            <div class="slide-overlay">
+              <p id="slideCaption" class="caption"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
